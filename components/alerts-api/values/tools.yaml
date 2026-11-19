@@ -1,6 +1,9 @@
 chartVersion: 0.0.25-20261201125006-6b118c1d
 chartRepository: tools
 
+certificates:
+  internalClusterDomain: tools.local
+
 # These must be updated when the hosts are rebuilt.
 # TODO: update from Hiera directly or set up DNS CNAMEs.
 prometheusUrls:
