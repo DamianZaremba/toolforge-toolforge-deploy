@@ -32,6 +32,13 @@ alloy:
           regex         = sys.env("HOSTNAME")
         }
 
+        // Tools only.
+        rule {
+          source_labels = ["__meta_kubernetes_namespace"]
+          action        = "keep"
+          regex         = "^tool-[a-z0-9\\-]+"
+        }
+
         rule {
           source_labels = ["__meta_kubernetes_namespace"]
           action        = "replace"
@@ -77,7 +84,6 @@ alloy:
 
       loki.process "pod_logs" {
         forward_to = [
-          loki.process.pod_logs_infrastructure.receiver,
           loki.process.pod_logs_tools.receiver,
         ]
 
@@ -96,8 +102,14 @@ alloy:
       loki.process "pod_logs_tools" {
         forward_to = [loki.write.loki_tools.receiver]
 
+        // Redundant: the "pods" discovery.relabel already keeps only tool
+        // namespaces, and the infrastructure pipeline below has its own
+        // discovery and file source. This filter keeps loki-tools
+        // tool-only if the discovery changes. LogQL label matchers match
+        // the full value, so the regex needs ".+": {namespace!~"tool-"}
+        // would drop all tool logs.
         stage.match {
-          selector = "{namespace!~\"tool-\"}"
+          selector = "{namespace!~\"tool-.+\"}"
           action   = "drop"
         }
 
@@ -136,15 +148,6 @@ alloy:
         }
       }
 
-      loki.process "pod_logs_infrastructure" {
-        forward_to = [loki.write.loki_infrastructure.receiver]
-
-        stage.match {
-          selector = "{namespace=~\"tool-\"}"
-          action   = "drop"
-        }
-      }
-
       loki.write "loki_tools" {
         endpoint {
           url = "{{ .Values.alloy.lokiUrl.tools }}"
@@ -153,9 +156,81 @@ alloy:
         external_labels = {}
       }
 
+      // Infrastructure logs: all namespaces that are not tools. This
+      // pipeline has its own discovery and file source. Thus a slow or
+      // unavailable loki-infrastructure does not stop the tool logs.
+      discovery.relabel "infrastructure_pods" {
+        targets = discovery.kubernetes.pod.targets
+
+        rule {
+          source_labels = ["__meta_kubernetes_node_name"]
+          action        = "keep"
+          regex         = sys.env("HOSTNAME")
+        }
+
+        // Tool logs go to loki-tools.
+        rule {
+          source_labels = ["__meta_kubernetes_namespace"]
+          action        = "drop"
+          regex         = "tool-[a-z0-9\\-]+"
+        }
+
+        rule {
+          source_labels = ["__meta_kubernetes_namespace"]
+          action        = "replace"
+          target_label  = "namespace"
+        }
+
+        rule {
+          source_labels = ["__meta_kubernetes_pod_name"]
+          action        = "replace"
+          target_label  = "pod"
+        }
+
+        rule {
+          source_labels = ["__meta_kubernetes_pod_container_name"]
+          action        = "replace"
+          target_label  = "container"
+        }
+
+        rule {
+          source_labels = ["__meta_kubernetes_pod_label_app_kubernetes_io_name"]
+          action        = "replace"
+          target_label  = "job"
+        }
+
+        rule {
+          source_labels = ["__meta_kubernetes_pod_uid", "__meta_kubernetes_pod_container_name"]
+          action        = "replace"
+          target_label  = "__path__"
+          separator     = "/"
+          replacement   = "/var/log/pods/*$1/*.log"
+        }
+      }
+
+      local.file_match "infrastructure_pods" {
+        path_targets = discovery.relabel.infrastructure_pods.output
+        sync_period = "1s"
+      }
+
+      loki.source.file "infrastructure_pod_logs" {
+        targets    = local.file_match.infrastructure_pods.targets
+        forward_to = [loki.process.infrastructure_pod_logs.receiver]
+      }
+
+      loki.process "infrastructure_pod_logs" {
+        forward_to = [loki.write.loki_infrastructure.receiver]
+
+        stage.cri {}
+        stage.decolorize {}
+      }
+
       loki.write "loki_infrastructure" {
         endpoint {
-          url = "{{ .Values.alloy.lokiUrl.infrastructure }}"
+          url       = "{{ .Values.alloy.lokiUrl.infrastructure }}"
+          // loki-infrastructure has multi-tenancy enabled. All the
+          // infrastructure logs go to one tenant.
+          tenant_id = "infrastructure"
         }
 
         external_labels = {}
