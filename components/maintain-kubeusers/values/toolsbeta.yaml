@@ -1,4 +1,4 @@
-chartVersion: 0.0.204-20261102120232-9501a8a8
+chartVersion: 0.0.205-20261201115102-b73f8e22
 chartRepository: toolsbeta
 image:
   args: ["/app/maintain_kubeusers_cli.py", "--project=toolsbeta", "--debug", "--interval=60"]
