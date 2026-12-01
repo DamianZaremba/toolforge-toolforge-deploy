@@ -1,4 +1,4 @@
-chartVersion: 0.0.61-20261110120519-8f8e14d3
+chartVersion: 0.0.63-20261201125032-b80d685e
 chartRepository: toolsbeta
 config:
   debug: true
