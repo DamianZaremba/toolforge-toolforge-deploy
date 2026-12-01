@@ -184,14 +184,16 @@ setup_toolforge_deploy() {
     fi
 
     git fetch --all 2>/dev/null
-    # For debugging T440224
-    set -x
-    if ! git branch -a | grep -qwE "$branch|remotes/origin/$branch"; then
+    # `git switch` below rejects a missing branch on its own,
+    # but explicitly checking here lets us print a nicer error message.
+    # We no longer grep the output of `git branch` because buffering in unix pipelines
+    # caused flaky bugs (grep exiting before the pipeline finished, combined with set -o pipefail),
+    # see: https://gitlab.wikimedia.org/repos/cloud/toolforge/toolforge-deploy/-/merge_requests/1550
+    if ! git show-ref --quiet "refs/remotes/origin/$branch" "refs/heads/$branch"; then
         git branch -a
         echo "Branch \"$branch\" not found in \"$HOME/toolforge-deploy\" or \"$TOOLFORGE_DEPLOY_URL\"."
         exit 1
     fi
-    set +x
 
     git switch --track origin/"$branch" 2>/dev/null || git switch "$branch"
     if [[ "$refetch" == "yes" ]]; then
