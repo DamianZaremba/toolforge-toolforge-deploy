@@ -1,5 +1,5 @@
 # Update to your mr version tag
-chartVersion: 0.0.91-20261102115833-5d4ddff4
+chartVersion: 0.0.92-20261201114646-60beade8
 chartRepository: toolsbeta
 replicas: 1
 config:
