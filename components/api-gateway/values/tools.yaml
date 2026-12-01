@@ -1,4 +1,4 @@
-chartVersion: 0.0.120-20261201181230-0cbc60c3
+chartVersion: 0.0.121-20261201182957-fede7214
 chartRepository: tools
 backends:
   - name: jobs-api
