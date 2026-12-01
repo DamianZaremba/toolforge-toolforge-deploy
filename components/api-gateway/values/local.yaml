@@ -1,4 +1,4 @@
-chartVersion: 0.0.117-20261125185624-92f3661a
+chartVersion: 0.0.119-20261201120607-cbb14226
 chartRepository: toolsbeta
 certificates:
   internalClusterDomain: cluster.local
