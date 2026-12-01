@@ -1,5 +1,5 @@
 ---
-chartVersion: 0.0.101-20261110120010-08dd1c58
+chartVersion: 0.0.102-20261201115046-9ab412fb
 chartRepository: toolsbeta
 
 # all numbers must be strings (yaml/helm issues)
