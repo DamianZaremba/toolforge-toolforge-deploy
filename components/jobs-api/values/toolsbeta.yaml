@@ -1,4 +1,4 @@
-chartVersion: 0.0.581-20261202111911-c81b323a
+chartVersion: 0.0.583-20261202172902-29e18552
 chartRepository: toolsbeta
 harbor:
   host: toolsbeta-harbor.wmcloud.org
