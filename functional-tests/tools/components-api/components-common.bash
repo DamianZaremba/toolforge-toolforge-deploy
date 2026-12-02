@@ -48,7 +48,7 @@ wait_for_successful_deployment() {
     assert_not_equal "${deployment_id}" ""
 
     # Wait for the deployment to transition into a final state
-    retry "toolforge deploy show $deployment_id --json | jq -e '.status | IN (\"pending\", \"running\") | not'" 300
+    retry "toolforge deploy show $deployment_id --json | jq -e '.status | IN (\"successful\", \"failed\", \"timed_out\", \"cancelled\")'" 300
 
     # Check the final state is successful
     run --separate-stderr bash -c "toolforge deploy show $deployment_id --json | jq -r .status"
