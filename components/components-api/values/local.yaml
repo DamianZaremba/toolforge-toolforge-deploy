@@ -1,4 +1,4 @@
-chartVersion: 0.0.247-20261202111743-d16f8a5a
+chartVersion: 0.0.248-20261202170857-d40ed70f
 # Use tools for now, as we are developing too quick without deploying
 # and the toolsbeta images are getting deleted
 chartRepository: tools
