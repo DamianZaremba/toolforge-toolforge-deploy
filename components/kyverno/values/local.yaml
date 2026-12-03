@@ -1,7 +1,7 @@
 ---
 # NOTE: never delete this file, keep for deploy script
-# https://release-1-17-0.kyverno.io/docs/installation/installation/#compatibility-matrix
-kubeVersion: ">= 1.31 <= 1.34"
+# https://release-1-19-0.kyverno.io/docs/installation/installation/#compatibility-matrix
+kubeVersion: ">= 1.33 <= 1.35"
 
 admissionController:
   replicas: 1
