@@ -2,6 +2,7 @@ chartVersion: 0.0.82-20261201122630-f2d2bac8
 chartRepository: tools
 environment: tools
 
+reloaderHashSalt: {{ exec "../../helpers/get_secret.sh" (list "reloaderHashSalt") }} }}
 maintainHarbor:
   image:
     name: "tools-harbor.wmcloud.org/toolforge/maintain-harbor"

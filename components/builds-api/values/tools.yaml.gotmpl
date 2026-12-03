@@ -6,6 +6,7 @@ config:
   failedBuildsToKeep: 2
   harborUsername: {{ exec "../../helpers/get_secret.sh" (list "harborUsername") }}
   harborPassword: {{ exec "../../helpers/get_secret.sh" (list "harborPassword") }}
+  reloaderHashSalt: {{ exec "../../helpers/get_secret.sh" (list "reloaderHashSalt") }}
 
   builder:           tools-harbor.wmcloud.org/toolforge/heroku-builder:24_20261119
   latestBuilder:     tools-harbor.wmcloud.org/toolforge/heroku-builder:24_20261119
