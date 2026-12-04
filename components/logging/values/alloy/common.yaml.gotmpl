@@ -32,13 +32,6 @@ alloy:
           regex         = sys.env("HOSTNAME")
         }
 
-        // These are too high-volume to be stored.
-        rule {
-          source_labels = ["__meta_kubernetes_namespace"]
-          action        = "drop"
-          regex         = "^ingress-nginx-gen2$"
-        }
-
         rule {
           source_labels = ["__meta_kubernetes_namespace"]
           action        = "replace"
@@ -173,14 +166,12 @@ configReloader:
   enabled: false
 
 controller:
-  # Node tolerations for server scheduling to nodes with taints
-  # https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
   tolerations:
-    # Allow running on ingress nodes, for api-gateway pods.
-    - key: "ingressgen2"
-      operator: "Exists"
-      effect: "NoSchedule"
-    # Allow running on control place nodes, for kube-system logs.
-    - key: "node-role.kubernetes.io/control-plane"
-      operator: "Exists"
-      effect: "NoSchedule"
+    # Run on the gateway nodes, for the istio-gateway logs.
+    - key: toolforge.org/gateway
+      operator: Exists
+      effect: NoSchedule
+    # Run on the control plane nodes, for the kube-system static pod logs.
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
