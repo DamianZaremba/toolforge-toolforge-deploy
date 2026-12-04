@@ -168,11 +168,20 @@ alloy:
           regex         = sys.env("HOSTNAME")
         }
 
-        // Tool logs go to loki-tools.
+        // Tool logs go to loki-tools. image-build has the build output
+        // of tools, which is tool data too.
         rule {
           source_labels = ["__meta_kubernetes_namespace"]
           action        = "drop"
-          regex         = "tool-[a-z0-9\\-]+"
+          regex         = "tool-[a-z0-9\\-]+|image-build"
+        }
+
+        // Do not send the logs of loki-infrastructure to itself. Each
+        // write error makes more log lines to write.
+        rule {
+          source_labels = ["__meta_kubernetes_pod_label_app_kubernetes_io_name"]
+          action        = "drop"
+          regex         = "loki-infrastructure"
         }
 
         rule {
@@ -204,6 +213,21 @@ alloy:
           action        = "replace"
           target_label  = "__path__"
           separator     = "/"
+          replacement   = "/var/log/pods/*$1/*.log"
+        }
+
+        // The log directory of a static pod (for example kube-apiserver)
+        // has the config hash in its name, not the UID of the mirror pod.
+        rule {
+          source_labels = [
+            "__meta_kubernetes_pod_annotationpresent_kubernetes_io_config_hash",
+            "__meta_kubernetes_pod_annotation_kubernetes_io_config_hash",
+            "__meta_kubernetes_pod_container_name",
+          ]
+          action        = "replace"
+          target_label  = "__path__"
+          separator     = "/"
+          regex         = "true/(.*)"
           replacement   = "/var/log/pods/*$1/*.log"
         }
       }
