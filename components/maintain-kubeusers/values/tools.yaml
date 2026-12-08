@@ -36,6 +36,9 @@ quotas:
     iabot:
       version: T327952
       memory: 11
+    linkdata:
+      version: T447165
+      memory: 12
     mbh:
       version: T389733
       pod_memory: 12
