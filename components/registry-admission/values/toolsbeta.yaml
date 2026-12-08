@@ -1,4 +1,4 @@
-chartVersion: 0.0.82-20261102120221-e37faecf
+chartVersion: 0.0.83-20261208164754-0ffc0f10
 chartRepository: toolsbeta
 allowedRegistries:
   - "docker-registry.svc.toolforge.org"
