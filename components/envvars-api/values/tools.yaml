@@ -1,4 +1,4 @@
-chartVersion: 0.0.92-20261201114646-60beade8
+chartVersion: 0.0.93-20261208164819-02c17c02
 chartRepository: tools
 certificates:
   internalClusterDomain: tools.local
