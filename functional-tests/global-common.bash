@@ -30,6 +30,25 @@ _global_teardown() {
     fi
 }
 
+# Use _global_teardown_run_all in teardown() and _global_teardown_file_run_all
+# in teardown_file() instead of _global_teardown when all the tests in a file
+# must run, also after a test fails. When a test fails, the other tests in the
+# file continue. At the end of the file, the next test files are skipped.
+_global_teardown_run_all() {
+    if [[ "${BATS_TEST_COMPLETED:-}" != "1" ]]; then
+        echo "Test failed, the remaining tests in this file continue"
+        touch "$BATS_FILE_TMPDIR/test-failed"
+        return 1
+    fi
+}
+
+_global_teardown_file_run_all() {
+    if [[ -f "$BATS_FILE_TMPDIR/test-failed" ]]; then
+        echo "One or more tests failed, creating skip file $BATS_SKIP_FILE"
+        touch "$BATS_SKIP_FILE"
+    fi
+}
+
 retry() {
     local command="${1?}"
     # default to 120 because:
