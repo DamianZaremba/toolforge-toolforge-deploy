@@ -17,7 +17,7 @@ setup() {
     export TOOL_NAME="${USER#*.}"
 
     cat >"$BATS_FILE_TMPDIR"/main-ref-sourcebuild-test-config.yaml <<EOC
-config_version: "v1beta1"
+config_version: "v1"
 components:
   component1:
     component_type: continuous
@@ -28,7 +28,7 @@ components:
       command: web
 EOC
     cat >"$BATS_FILE_TMPDIR"/dummy-ref-sourcebuild-test-config.yaml <<EOC
-config_version: "v1beta1"
+config_version: "v1"
 components:
   component1:
     component_type: continuous
@@ -39,7 +39,7 @@ components:
       command: web
 EOC
     cat >"$BATS_FILE_TMPDIR"/publish-test-config.yaml <<EOC
-config_version: "v1beta1"
+config_version: "v1"
 components:
   component1:
     component_type: continuous
