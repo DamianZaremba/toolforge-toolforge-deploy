@@ -14,7 +14,6 @@ setup() {
     load "../../global-common"
     _global_setup
 
-    rm -f test-* check-test-*
     rm -f "service.manifest"
     rm -f "service.template"
 
