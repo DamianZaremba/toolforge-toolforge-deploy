@@ -18,3 +18,7 @@ resources:
   requests:
     memory: ~
     cpu: ~
+
+podPolicy:
+  # Audit does not really do anything until we enable audit logs
+  validationActions: ["Audit", "Deny"]
