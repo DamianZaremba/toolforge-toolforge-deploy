@@ -1,9 +1,12 @@
-chartVersion: 0.0.210-20261215105148-24ee1988
+chartVersion: 0.0.211-20261217110502-937b26d0
 chartRepository: tools
 harbor:
   host: tools-harbor.wmcloud.org
 image:
   args: ["/app/maintain_kubeusers_cli.py"]
+podPolicy:
+  # Audit does not really do anything until we enable audit logs
+  validationActions: ["Audit", "Deny"]
 
 # These quotas are mostly defined in maintain_kubeusers/quota.py
 quotas:
