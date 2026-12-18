@@ -22,13 +22,13 @@ setup() {
         --image=python3.11 \
         "$rand_string"
 
-    toolforge jobs dump > "$rand_string.yaml"
+    toolforge jobs dump > "$BATS_TEST_TMPDIR/jobs.yaml"
     toolforge jobs flush
 
     run --separate-stderr  toolforge jobs list -o name
     assert_output ""
 
-    toolforge jobs load "$rand_string.yaml"
+    toolforge jobs load "$BATS_TEST_TMPDIR/jobs.yaml"
 
     run --separate-stderr  toolforge jobs list -o name
     assert_output "$rand_string"
@@ -47,13 +47,13 @@ setup() {
         --health-check-script "true" \
         "$rand_string"
 
-    toolforge jobs dump > "$rand_string.yaml"
+    toolforge jobs dump > "$BATS_TEST_TMPDIR/jobs.yaml"
     toolforge jobs flush
 
     run --separate-stderr  toolforge jobs list -o name
     assert_output ""
 
-    toolforge jobs load "$rand_string.yaml"
+    toolforge jobs load "$BATS_TEST_TMPDIR/jobs.yaml"
 
     run --separate-stderr  toolforge jobs list -o name
     assert_output "$rand_string"
@@ -71,7 +71,7 @@ setup() {
         --command "echo '$rand_string'" \
         --image=python3.11 \
         "$rand_string"
-    toolforge jobs dump > "$rand_string.yaml"
+    toolforge jobs dump > "$BATS_TEST_TMPDIR/jobs.yaml"
     toolforge jobs flush
 
     rand_string2="test2-$RANDOM"
@@ -86,7 +86,7 @@ setup() {
     run --separate-stderr  toolforge jobs list -o name
     assert_output "$rand_string2"
 
-    toolforge jobs load "$rand_string.yaml"
+    toolforge jobs load "$BATS_TEST_TMPDIR/jobs.yaml"
 
     run --separate-stderr toolforge jobs list -o name
     assert_line "$rand_string"
@@ -103,21 +103,21 @@ setup() {
         --command "echo '$rand_string'" \
         --image=python3.11 \
         "$rand_string"
-    toolforge jobs dump > "$rand_string.yaml"
+    toolforge jobs dump > "$BATS_TEST_TMPDIR/jobs.yaml"
     toolforge jobs flush
 
-    run --separate-stderr toolforge jobs load "$rand_string.yaml"
+    run --separate-stderr toolforge jobs load "$BATS_TEST_TMPDIR/jobs.yaml"
     assert_line --partial "created"
     run --separate-stderr  toolforge jobs list -o name
     assert_output "$rand_string"
 
-    run --separate-stderr toolforge jobs load "$rand_string.yaml"
+    run --separate-stderr toolforge jobs load "$BATS_TEST_TMPDIR/jobs.yaml"
     assert_line --partial "already up to date"
     run --separate-stderr  toolforge jobs list -o name
     assert_output "$rand_string"
 
-    sed -i "s|\* \* \* \* \*|*/5 * * * *|" "$rand_string.yaml"
-    run --separate-stderr toolforge jobs load "$rand_string.yaml"
+    sed -i "s|\* \* \* \* \*|*/5 * * * *|" "$BATS_TEST_TMPDIR/jobs.yaml"
+    run --separate-stderr toolforge jobs load "$BATS_TEST_TMPDIR/jobs.yaml"
     assert_line --partial "updated"
     run --separate-stderr  toolforge jobs list -o name
     assert_output "$rand_string"
@@ -135,9 +135,9 @@ setup() {
         --command "echo '$rand_string'" \
         --image=python3.11 \
         "$rand_string"
-    toolforge jobs dump > "$rand_string.yaml"
+    toolforge jobs dump > "$BATS_TEST_TMPDIR/jobs.yaml"
 
-    run --separate-stderr toolforge jobs load "$rand_string.yaml"
+    run --separate-stderr toolforge jobs load "$BATS_TEST_TMPDIR/jobs.yaml"
     assert_line --partial "already up to date"
     run --separate-stderr  toolforge jobs list -o name
     assert_output "$rand_string"

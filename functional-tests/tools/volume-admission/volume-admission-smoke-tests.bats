@@ -17,7 +17,7 @@ setup_file() {
 
 
 @test "modify a job to mount some non-allowed path makes pods fail to start" {
-    rand_string="test-$RANDOM"
+    rand_string=$(unused_filelog_job_name "$RANDOM")
     # start a job and make sure it ran
     toolforge \
         jobs \
@@ -71,7 +71,7 @@ setup_file() {
 
 
 @test "adding a volume called 'home' with the wrong path is not allowed" {
-    rand_string="test-$RANDOM"
+    rand_string=$(unused_filelog_job_name "$RANDOM")
     # start a job and make sure it ran
     toolforge \
         jobs \

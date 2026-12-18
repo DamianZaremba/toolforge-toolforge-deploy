@@ -10,7 +10,7 @@ setup() {
 
 
 @test "run a simple continuous job with filelog, and check the logs" {
-    rand_string="test-$RANDOM"
+    rand_string=$(unused_filelog_job_name "$RANDOM")
     echo "Using job $rand_string"
     run --separate-stderr toolforge \
         jobs \

@@ -11,7 +11,7 @@ setup() {
 
 
 @test "run a simple scheduled job with filelog, and check the logs" {
-    rand_string="test-$RANDOM"
+    rand_string=$(unused_filelog_job_name "$RANDOM")
     run --separate-stderr toolforge \
         jobs \
         run \

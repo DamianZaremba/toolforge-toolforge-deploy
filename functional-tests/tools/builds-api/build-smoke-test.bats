@@ -44,7 +44,7 @@ setup_file() {
 
 
 @test "run job with built image" {
-    rand_string="test-$RANDOM"
+    rand_string=$(unused_filelog_job_name "$RANDOM")
     user="${USER#*.}"
     image="tool-$user/tool-$user:latest"
     command="bash -c \"echo '$rand_string' | tee \\\$TOOL_DATA_DIR/$rand_string.out\""
@@ -60,14 +60,14 @@ setup_file() {
 
     retry "grep '$rand_string' '$HOME/$rand_string.out'"
     # the `launcher` prefix is not shown in the job list/show, only from k8s
-    run --separate-stderr bash -c "kubectl get pod -l "app.kubernetes.io/name=$rand_string" -o json | jq '.items[0].spec.containers[0].command | join(\" \")'"
+    run --separate-stderr bash -c "kubectl get pod -l 'app.kubernetes.io/name=$rand_string' -o json | jq '.items[0].spec.containers[0].command | join(\" \")'"
     assert_line --partial "launcher bash -c"
 }
 
 
 @test "run job with built image passing SHA, returns the sha" {
     # we might want to move this out of the builds api tests
-    rand_string="test-$RANDOM"
+    rand_string=$(unused_filelog_job_name "$RANDOM")
     user="${USER#*.}"
     image="$(toolforge build show --json | jq -r '.build.destination_image')"
     short_name="${image#*/}"
@@ -84,7 +84,7 @@ setup_file() {
         "$rand_string"
 
     retry "grep '$rand_string' '$HOME/$rand_string.out'"
-    run --separate-stderr bash -c "kubectl get pod -l "app.kubernetes.io/name=$rand_string" -o json | jq -r '.items[0].spec.containers[0].image'"
+    run --separate-stderr bash -c "kubectl get pod -l 'app.kubernetes.io/name=$rand_string' -o json | jq -r '.items[0].spec.containers[0].image'"
     assert_line "$image"
     run --separate-stderr toolforge jobs show "$rand_string"
     assert_line --partial "$short_name"
