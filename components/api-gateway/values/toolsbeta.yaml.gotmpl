@@ -1,5 +1,6 @@
 chartVersion: 0.0.123-20261203131704-5618f2e3
 chartRepository: toolsbeta
+reloaderHashSalt: {{ exec "../../helpers/get_secret.sh" (list "reloaderHashSalt") }}
 backends:
   - name: jobs-api
     path: /jobs
@@ -38,6 +39,13 @@ app:
     "service:components-api": ["^.*$"]
     "service:jobs-api":
       - "^/logs/v1/tool/[^/]+/source/jobs/log$"
+  bearer_clients:
+    "service:striker":
+      token_sha512_256: {{ exec "../../helpers/get_secret.sh" (list "apiGatewayStrikerTokenDigests") }}
+      allowed_urls:
+        - "/logs/v1/tool/[a-z0-9-]+/logs"
+        - "/alerts/v1/tool/[a-z0-9-]+/firing"
+        - "/alerts/v1/tool/[a-z0-9-]+/history"
   api_maps:
     builds: "https://builds-api.builds-api.svc.toolsbeta.local:8443"
     jobs: "https://jobs-api.jobs-api.svc.toolsbeta.local:8443"
