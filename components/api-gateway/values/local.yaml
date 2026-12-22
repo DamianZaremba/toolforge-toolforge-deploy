@@ -1,5 +1,6 @@
 chartVersion: 0.0.123-20261203131704-5618f2e3
 chartRepository: toolsbeta
+reloaderHashSalt: "local-only-not-secret"
 certificates:
   internalClusterDomain: cluster.local
   extraNames:
