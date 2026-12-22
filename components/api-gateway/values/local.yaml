@@ -1,4 +1,4 @@
-chartVersion: 0.0.123-20261203131704-5618f2e3
+chartVersion: 0.0.125-20261222091550-2cd681d7
 chartRepository: toolsbeta
 reloaderHashSalt: "local-only-not-secret"
 certificates:
