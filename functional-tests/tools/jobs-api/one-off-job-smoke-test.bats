@@ -18,7 +18,7 @@ setup() {
         --filelog \
         --wait 120 \
         --command "echo '$rand_string'" \
-        --image=python3.11 \
+        --image=python3.13 \
         "$rand_string"
 
     retry "grep '$rand_string' '$HOME/$rand_string.out'" 100
@@ -32,7 +32,7 @@ setup() {
         run \
         --no-filelog \
         --command "for i in \$(seq 5); do echo 'extraword-$rand_string'; sleep 1; done" \
-        --image=python3.11 \
+        --image=python3.13 \
         "$rand_string"
 
     run --separate-stderr retry "toolforge jobs logs \"$rand_string\"" 100

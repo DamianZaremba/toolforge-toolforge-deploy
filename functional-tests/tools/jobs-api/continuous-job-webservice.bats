@@ -51,14 +51,14 @@ _get_external_url() {
 @test "only one webservice job can exist at any point" {
     echo "Using default webservice job name 'webservice'"
 
-    toolforge jobs run --webservice --image=python3.11
+    toolforge jobs run --webservice --image=python3.13
     run --separate-stderr toolforge jobs show webservice
     assert_success
     assert_line --regexp 'Job type:.*webservice'
 
     jobname_b="test-$RANDOM"
     echo "Using job $jobname_b"
-    run toolforge jobs run --webservice --image=python3.11 "$jobname_b"
+    run toolforge jobs run --webservice --image=python3.13 "$jobname_b"
     assert_failure
     assert_line --partial "already in use"
     run toolforge jobs show "$jobname_b"

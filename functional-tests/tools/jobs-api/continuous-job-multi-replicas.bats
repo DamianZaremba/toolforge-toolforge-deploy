@@ -18,7 +18,7 @@ setup() {
         --command "while true; do sleep 10; done" \
         --continuous \
         --mount=all \
-        --image=python3.11 \
+        --image=python3.13 \
         "$rand_string"
     assert_success
 
@@ -37,7 +37,7 @@ setup() {
         --continuous \
         --replicas=2 \
         --mount=all \
-        --image=python3.11 \
+        --image=python3.13 \
         "$rand_string"
     assert_success
 

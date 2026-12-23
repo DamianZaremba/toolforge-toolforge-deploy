@@ -53,7 +53,7 @@ _get_external_url() {
         --continuous \
         --publish \
         --mount=all \
-        --image=python3.11 \
+        --image=python3.13 \
         "$rand_string"
 
     # share this job with the following tests, so they don't have to start their own
