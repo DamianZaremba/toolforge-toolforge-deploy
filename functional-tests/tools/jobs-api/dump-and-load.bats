@@ -19,7 +19,7 @@ setup() {
         run \
         --schedule '* * * * *' \
         --command "echo '$rand_string'" \
-        --image=python3.11 \
+        --image=python3.13 \
         "$rand_string"
 
     toolforge jobs dump > "$rand_string.yaml"
@@ -43,7 +43,7 @@ setup() {
         run \
         --continuous \
         --command "echo '$rand_string'" \
-        --image=python3.11 \
+        --image=python3.13 \
         --health-check-script "true" \
         "$rand_string"
 
@@ -69,7 +69,7 @@ setup() {
         run \
         --schedule '* * * * *' \
         --command "echo '$rand_string'" \
-        --image=python3.11 \
+        --image=python3.13 \
         "$rand_string"
     toolforge jobs dump > "$rand_string.yaml"
     toolforge jobs flush
@@ -80,7 +80,7 @@ setup() {
         run \
         --schedule '* * * * *' \
         --command "echo '$rand_string2'" \
-        --image=python3.11 \
+        --image=python3.13 \
         "$rand_string2"
 
     run --separate-stderr  toolforge jobs list -o name
@@ -101,7 +101,7 @@ setup() {
         run \
         --schedule '* * * * *' \
         --command "echo '$rand_string'" \
-        --image=python3.11 \
+        --image=python3.13 \
         "$rand_string"
     toolforge jobs dump > "$rand_string.yaml"
     toolforge jobs flush
@@ -133,7 +133,7 @@ setup() {
         run \
         --schedule '* * * * *' \
         --command "echo '$rand_string'" \
-        --image=python3.11 \
+        --image=python3.13 \
         "$rand_string"
     toolforge jobs dump > "$rand_string.yaml"
 

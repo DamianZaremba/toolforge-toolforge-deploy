@@ -15,6 +15,14 @@ setup_file() {
     toolforge webservice stop &>/dev/null || :
     rm -f "service.manifest"
     rm -f "service.template"
+
+    # minimal app for the python webservice, it answers OK to any path
+    mkdir -p "$HOME/www/python/src"
+    cat > "$HOME/www/python/src/app.py" <<'PYEOF'
+def app(environ, start_response):
+    start_response('200 OK', [('Content-Type', 'text/plain')])
+    return [b'OK']
+PYEOF
 }
 
 
@@ -23,7 +31,7 @@ setup_file() {
 cpu: 500m
 mem: 512Mi
 # test that the type is not the last, see T379903
-type: php8.2
+type: python3.13
 # test that we don't consider extra_args unknown T380141
 extra_args: ""
 replicas: 1
@@ -34,7 +42,7 @@ EOT
 
     run toolforge webservice status --template=service.template
     assert_success
-    assert_line --partial "webservice of type php8.2 is running"
+    assert_line --partial "webservice of type python3.13 is running"
     refute_line --partial "Your template file (service.template) contains unknown keys"
 }
 
@@ -64,7 +72,7 @@ cpu: 500m
 some_stray_key: something
 mem: 512Mi
 replicas: 1
-type: php8.2
+type: python3.13
 EOT
     run toolforge webservice start --template=service.template
     assert_success
@@ -73,7 +81,7 @@ EOT
 
     run --separate-stderr toolforge webservice status
     assert_success
-    assert_line --partial "webservice of type php8.2 is running"
+    assert_line --partial "webservice of type python3.13 is running"
 }
 
 

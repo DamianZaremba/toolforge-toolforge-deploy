@@ -43,7 +43,7 @@ setup_file() {
 
 @test "envvars are set inside jobs" {
     toolforge jobs delete test1 &>/dev/null || :
-    run --separate-stderr toolforge jobs run --wait --image python3.11 --command env test1
+    run --separate-stderr toolforge jobs run --wait --image python3.13 --command env test1
     assert_success
 
     run --separate-stderr cat "$HOME/test1.out"

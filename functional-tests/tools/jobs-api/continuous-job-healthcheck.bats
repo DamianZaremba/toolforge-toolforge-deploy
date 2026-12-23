@@ -19,7 +19,7 @@ setup() {
         --continuous \
         --health-check-script 'grep ok /tmp/healthcheck' \
         --mount=all \
-        --image=python3.11 \
+        --image=python3.13 \
         "$rand_string"
     assert_success
 
@@ -37,7 +37,7 @@ setup() {
         --continuous \
         --health-check-script '[[ -e /idontexist ]]' \
         --mount=all \
-        --image=python3.11 \
+        --image=python3.13 \
         "$rand_string"
     assert_success
 

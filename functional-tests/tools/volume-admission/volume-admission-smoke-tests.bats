@@ -25,7 +25,7 @@ setup_file() {
         --continuous \
         --command="while true; do echo '$rand_string' | tee \$TOOL_DATA_DIR/$rand_string.out; done" \
         --mount=all \
-        --image="python3.11" \
+        --image="python3.13" \
         "$rand_string"
 
     retry "grep '$rand_string' '$HOME/$rand_string.out'"
@@ -79,7 +79,7 @@ setup_file() {
         --continuous \
         --command="while true; do echo '$rand_string' | tee \$TOOL_DATA_DIR/$rand_string.out; done" \
         --mount=all \
-        --image="python3.11" \
+        --image="python3.13" \
         "$rand_string"
 
     retry "grep '$rand_string' '$HOME/$rand_string.out'"

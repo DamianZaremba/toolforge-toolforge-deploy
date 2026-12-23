@@ -17,7 +17,7 @@ setup() {
         --command "while true; do echo '$rand_string' > '$rand_string'; sleep 10; done" \
         --continuous \
         --mount=all \
-        --image=python3.11 \
+        --image=python3.13 \
         "$rand_string"
     assert_success
 
@@ -35,7 +35,7 @@ setup() {
         --port=1234 \
         --continuous \
         --mount=all \
-        --image=python3.11 \
+        --image=python3.13 \
         "$rand_string"
 
     run --separate-stderr toolforge jobs show "$rand_string"
@@ -53,7 +53,7 @@ setup() {
         --port=1234 \
         --continuous \
         --mount=all \
-        --image=python3.11 \
+        --image=python3.13 \
         "$rand_string"
 
     retry "toolforge jobs show '$rand_string' | grep 'Status' | grep 'Running'"
@@ -61,7 +61,7 @@ setup() {
     toolforge jobs run \
         --command "curl 'http://$rand_string.tool-$tool_name.svc.$CLUSTER_DOMAIN:1234/status'" \
         --wait 120 \
-        --image python3.11 \
+        --image python3.13 \
         "check-$rand_string"
 
     run --separate-stderr cat "$HOME/check-$rand_string.out"

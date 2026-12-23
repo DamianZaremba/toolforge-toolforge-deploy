@@ -18,7 +18,7 @@ setup() {
         --filelog \
         --schedule '* * * * *' \
         --command "echo '$rand_string'" \
-        --image=python3.11 \
+        --image=python3.13 \
         "$rand_string"
     assert_success
 
@@ -34,7 +34,7 @@ setup() {
         --no-filelog \
         --schedule '* * * * *' \
         --command "echo 'extraword-$rand_string'" \
-        --image=python3.11 \
+        --image=python3.13 \
         "$rand_string"
     assert_success
 
