@@ -1,3 +1,19 @@
+# Filelog tests keep their output until the next suite run. If a random job
+# number repeats, use the next free number so assertions read fresh output.
+unused_filelog_job_name() {
+    local number=${1:?job number required} path
+    while :; do
+        for path in "$HOME"/{,check-}test-"$number".{out,err}; do
+            if [[ -e $path || -L $path ]]; then
+                number=$((number + 1))
+                continue 2
+            fi
+        done
+        printf 'test-%s\n' "$number"
+        return
+    done
+}
+
 _global_setup() {
     export BATS_SKIP_FILE="$BATS_TMPDIR/$USER.bats.skip"
     # this allows not running any tests after the first failure

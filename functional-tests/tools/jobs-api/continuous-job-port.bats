@@ -43,7 +43,7 @@ setup() {
 }
 
 @test "run a continuous job with a port exposes port" {
-    rand_string="test-$RANDOM"
+    rand_string=$(unused_filelog_job_name "$RANDOM")
     tool_name="${USER#*.}"
     echo "Using job $rand_string"
     toolforge \

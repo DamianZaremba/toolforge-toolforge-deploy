@@ -14,7 +14,6 @@ setup() {
     load "../../global-common"
     _global_setup
 
-    rm -f test-* check-test-*
     rm -f "service.manifest"
     rm -f "service.template"
 
@@ -99,10 +98,11 @@ _get_external_url() {
     rand_string="$(cat "$BATS_FILE_TMPDIR/published_job_name")"
     tool_name="${USER#*.}"
 
-    toolforge jobs dump > "$rand_string.yaml"
-    sed -i 's|port: 1234|port: 4321|' "$rand_string.yaml"
-    toolforge jobs load "$rand_string.yaml"
+    toolforge jobs dump > "$BATS_TEST_TMPDIR/jobs.yaml"
+    sed -i '/^  port:/s/1234/4321/' "$BATS_TEST_TMPDIR/jobs.yaml"
+    toolforge jobs load "$BATS_TEST_TMPDIR/jobs.yaml"
 
+    retry "toolforge jobs show '$rand_string' | grep 'Port:.*4321'" 100
     retry "toolforge jobs show '$rand_string' | grep 'Status' | grep 'Running'" 100
 
     external_url="$(_get_external_url "$tool_name")"
